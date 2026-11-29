@@ -120,7 +120,8 @@
       ⑪ トラックパッドの速さ（3 回目）: 右だけさらに速くした。カーソル 1/2・スクロール 1/8（低速モード 1/6・1/24）。左は据え置き。<br>
       ⑫ トラックパッドの速さ（4 回目）: 左右とも約 1.5 倍。右はカーソル 3/4・スクロール 3/16、左はカーソル 3/16・スクロール 3/80。低速モードも連動。<br>
       ⑬ レイヤー間の移動を「押している間だけ」に変更: ⑨ の「押すと切り替わり、離しても戻らない」はやめた。Num を押したまま Nav のキー位置を押すと Nav が重なり、離すと Num に戻る。<br>
-      ⑭ タップの復旧: レイヤーキー位置のタップ（Num の BS、Nav・Fn・Mouse の Enter と BS、Fn のかな）を元に戻した。長押し＝レイヤー、タップ＝元のキー。</p>
+      ⑭ タップの復旧: レイヤーキー位置のタップ（Num の BS、Nav・Fn・Mouse の Enter と BS、Fn のかな）を元に戻した。長押し＝レイヤー、タップ＝元のキー。<br>
+      ⑮ スクロールの向き（REQ-210、2026-11-29）: Windows に接続しているあいだ（USB・BT 4・5）は、2本指スクロールの向きを縦横とも反転し、Mac（ナチュラルスクロール）と同じ指の動きで同じ向きに動くようにした。左右のパッドとも。Mac 接続時と速さは変わらない。ピンチ（拡大・縮小）の向きは変えていない。</p>
   <section class="summary">
     <div class="box"><span class="t">レイヤー</span><div class="m" id="layerTitle"></div></div>
     <div class="box"><span class="t">出し方</span><div class="m" id="layerTrigger"></div></div>
@@ -140,7 +141,7 @@
     <div class="box">
       <h2>トラックパッドの操作</h2>
       <table id="tpTable"></table>
-      <p class="note">Mac 表示は macOS のトラックパッドの作法、Windows 表示は Windows の相当操作（仮想デスクトップ・タスクビューなど）。1本指で移動、2本指でスクロール（慣性あり）、カーソルの慣性はなし。薄い字は下のレイヤーから引き継いだ割当。</p>
+      <p class="note">Mac 表示は macOS のトラックパッドの作法、Windows 表示は Windows の相当操作（仮想デスクトップ・タスクビューなど）。1本指で移動、2本指でスクロール（慣性あり）、カーソルの慣性はなし。スクロールの向きは Mac・Windows で同じ（Windows 接続時はファームウェアで反転して Mac のナチュラルスクロールに揃える）。薄い字は下のレイヤーから引き継いだ割当。</p>
     </div>
     <div class="box">
       <h2>接続先 OS で変わる割当</h2>
@@ -388,7 +389,7 @@ function render() {
   ot.innerHTML = rowsOs.length ? "<tr><th>場所</th><th>" + osLabel("mac") + "</th><th>" + osLabel("win") + "</th></tr>" + rowsOs.join("")
                                : "<tr><td>このレイヤーでは違いなし</td></tr>";
   document.getElementById("osNote").textContent =
-    (DATA.usb_win ? "USB でつないでいるあいだと、" : "") + "Bluetooth のプロファイル " + (DATA.win_profiles || []).join("・") + " に接続しているあいだは Windows 用、それ以外（プロファイル 1〜3、" + (DATA.usb_win ? "" : "USB、") + "どこにも接続していないとき）は Mac 用。" + (DATA.usb_win ? "USB は Mac につないでも Windows 用になる（Mac にケーブルをつないだまま Mac 用で使うときは、かな長押しの「USB/BT 切替」で出力を Bluetooth に切り替える）。" : "") + "キーを押した瞬間の接続先で決まる。修飾キーは物理位置を変えず、⌘ の位置が Ctrl、Ctrl の位置が Win キーになる。英数・かなは 無変換・変換（MS-IME で「無変換＝IME オフ、変換＝IME オン」の設定が要る）。";
+    (DATA.usb_win ? "USB でつないでいるあいだと、" : "") + "Bluetooth のプロファイル " + (DATA.win_profiles || []).join("・") + " に接続しているあいだは Windows 用、それ以外（プロファイル 1〜3、" + (DATA.usb_win ? "" : "USB、") + "どこにも接続していないとき）は Mac 用。" + (DATA.usb_win ? "USB は Mac につないでも Windows 用になる（Mac にケーブルをつないだまま Mac 用で使うときは、かな長押しの「USB/BT 切替」で出力を Bluetooth に切り替える）。" : "") + "キーを押した瞬間の接続先で決まる。2本指スクロールの向きも同じ条件で切り替わり、Windows 用のあいだは縦横とも反転して Mac（ナチュラルスクロール）の向きに揃える。修飾キーは物理位置を変えず、⌘ の位置が Ctrl、Ctrl の位置が Win キーになる。英数・かなは 無変換・変換（MS-IME で「無変換＝IME オフ、変換＝IME オン」の設定が要る）。";
 
   const mt = document.getElementById("macroTable");
   const ms = Object.entries(DATA.macros || {});
