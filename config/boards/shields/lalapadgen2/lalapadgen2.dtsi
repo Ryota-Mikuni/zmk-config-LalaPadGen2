@@ -154,6 +154,14 @@
         track-remainders;
     };
 
+    /* Windows 接続時だけスクロールの向きを反転（REQ-210、src/pointing/input_processor_os_scroll_invert.c）。
+       Mac のナチュラルスクロールに揃える。接続先の判定は os-morph と同じ（USB・BT 4/5＝Windows）。
+       ピンチ（拡大縮小）の向きは変えない。ピンチの開始（BTN_7）を見るため、各 listener の先頭に置く */
+    zip_os_scroll_invert: zip_os_scroll_invert {
+        compatible = "lalapad,input-processor-os-scroll-invert";
+        #input-processor-cells = <0>;
+    };
+
     /* トラックパッドの速さ（REQ-195 追記5〜8）: 右は通常（カーソル 3/4、スクロール 3/16、
        低速モードは 1/4・1/16）。左は低速寄り（カーソル 3/16、スクロール 3/80、低速モードは 1/16・1/80）。
        追記5で左右別にし、追記6で左右とも速くし、追記7で右だけさらに速くし、
@@ -163,14 +171,16 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split_R>;
-        input-processors = <&trackpad_key_behaviors_R>,
+        input-processors = <&zip_os_scroll_invert>,
+                           <&trackpad_key_behaviors_R>,
                            <&zip_xy_scaler 3 4>,
                            <&zip_scroll_scaler 3 16>,
                            <&zip_dynamic_xy_scaler>,
                            <&zip_dynamic_scroll_scaler>;
         lowspeedmode {
             layers = <1>,<2>;
-            input-processors =  <&trackpad_key_behaviors_R>,
+            input-processors =  <&zip_os_scroll_invert>,
+                                <&trackpad_key_behaviors_R>,
                                 <&zip_xy_scaler 1 4>,
                                 <&zip_scroll_scaler 1 16>,
                                 <&zip_dynamic_xy_scaler>,
@@ -181,14 +191,16 @@
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&trackpad_split_L>;
-        input-processors = <&trackpad_key_behaviors_L>,
+        input-processors = <&zip_os_scroll_invert>,
+                           <&trackpad_key_behaviors_L>,
                            <&zip_xy_scaler 3 16>,
                            <&zip_scroll_scaler 3 80>,
                            <&zip_dynamic_xy_scaler>,
                            <&zip_dynamic_scroll_scaler>;
         lowspeedmode {
             layers = <1>,<2>;
-            input-processors =  <&trackpad_key_behaviors_L>,
+            input-processors =  <&zip_os_scroll_invert>,
+                                <&trackpad_key_behaviors_L>,
                                 <&zip_xy_scaler 1 16>,
                                 <&zip_scroll_scaler 1 80>,
                                 <&zip_dynamic_xy_scaler>,
