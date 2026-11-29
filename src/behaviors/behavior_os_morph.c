@@ -23,6 +23,7 @@
 #include <zephyr/logging/log.h>
 #include <zmk/behavior.h>
 #include <zmk/endpoints.h>
+#include <lalapad/os_detect.h>
 #if IS_ENABLED(CONFIG_ZMK_USB)
 #include <zmk/usb.h>
 #endif
@@ -32,26 +33,9 @@
 
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
-#if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
-
-#define OS_MORPH_SLOTS 8 /* 同じ os-morph を同時に押しておける数（位置の数） */
-
-struct behavior_os_morph_config {
-    struct zmk_behavior_binding mac_binding;
-    struct zmk_behavior_binding win_binding;
-};
-
-struct os_morph_slot {
-    bool used;
-    uint32_t position;
-    const struct zmk_behavior_binding *binding;
-};
-
-struct behavior_os_morph_data {
-    struct os_morph_slot slots[OS_MORPH_SLOTS];
-};
-
-static bool os_morph_use_windows(void) {
+/* 接続先が Windows かどうか（判定は上の説明のとおり）。os-morph のほか、
+ * スクロール反転の input processor（REQ-210、src/pointing/input_processor_os_scroll_invert.c）も使う */
+bool lalapad_os_is_windows(void) {
     struct zmk_endpoint_instance ep = zmk_endpoints_selected();
 
     switch (ep.transport) {
@@ -78,13 +62,32 @@ static bool os_morph_use_windows(void) {
     }
 }
 
+#if DT_HAS_COMPAT_STATUS_OKAY(DT_DRV_COMPAT)
+
+#define OS_MORPH_SLOTS 8 /* 同じ os-morph を同時に押しておける数（位置の数） */
+
+struct behavior_os_morph_config {
+    struct zmk_behavior_binding mac_binding;
+    struct zmk_behavior_binding win_binding;
+};
+
+struct os_morph_slot {
+    bool used;
+    uint32_t position;
+    const struct zmk_behavior_binding *binding;
+};
+
+struct behavior_os_morph_data {
+    struct os_morph_slot slots[OS_MORPH_SLOTS];
+};
+
 static int on_os_morph_binding_pressed(struct zmk_behavior_binding *binding,
                                        struct zmk_behavior_binding_event event) {
     const struct device *dev = zmk_behavior_get_binding(binding->behavior_dev);
     const struct behavior_os_morph_config *cfg = dev->config;
     struct behavior_os_morph_data *data = dev->data;
     const struct zmk_behavior_binding *chosen =
-        os_morph_use_windows() ? &cfg->win_binding : &cfg->mac_binding;
+        lalapad_os_is_windows() ? &cfg->win_binding : &cfg->mac_binding;
 
     for (int i = 0; i < OS_MORPH_SLOTS; i++) {
         if (!data->slots[i].used) {
