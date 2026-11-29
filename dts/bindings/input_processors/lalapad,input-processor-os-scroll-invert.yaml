@@ -1,0 +1,9 @@
+# 接続先が Windows のときだけスクロールの向きを反転する input processor（REQ-210）
+description: >
+  Invert two-finger scroll (REL_WHEEL / REL_HWHEEL) only while the selected
+  endpoint is treated as Windows by os-morph. Wheel events sent during a pinch
+  (between INPUT_BTN_7 press and release) are left unchanged.
+
+compatible: "lalapad,input-processor-os-scroll-invert"
+
+include: ip_zero_param.yaml
