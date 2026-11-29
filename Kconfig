@@ -23,3 +23,26 @@ config ZMK_BEHAVIOR_OS_MORPH_USB_IS_WINDOWS
       出力先が USB（ホストが HID として認識している）のとき、os-morph の 2 番目の割当
       （Windows 用）を使う（REQ-195 追記4、2026-11-26 稜太の決定）。
       Mac に USB でつないだときも Windows 用になる。n にすると USB は Mac 用。
+
+# Windows 接続時だけスクロールの向きを反転する input processor（REQ-210）
+config LALAPAD_OS_SCROLL_INVERT
+    bool
+    default y
+    depends on DT_HAS_LALAPAD_INPUT_PROCESSOR_OS_SCROLL_INVERT_ENABLED
+    depends on ZMK_BEHAVIOR_OS_MORPH
+
+config LALAPAD_OS_SCROLL_INVERT_VERTICAL
+    bool "Windows 接続時に縦スクロールを反転する"
+    default y
+    depends on LALAPAD_OS_SCROLL_INVERT
+    help
+      接続先が Windows（os-morph と同じ判定）のあいだ、縦スクロール（REL_WHEEL）の向きを反転し、
+      Mac（ナチュラルスクロール）と同じ操作感にする（REQ-210）。ピンチ中は反転しない。
+
+config LALAPAD_OS_SCROLL_INVERT_HORIZONTAL
+    bool "Windows 接続時に横スクロールを反転する"
+    default y
+    depends on LALAPAD_OS_SCROLL_INVERT
+    help
+      接続先が Windows のあいだ、横スクロール（REL_HWHEEL）の向きを反転する（REQ-210）。
+      Mac のナチュラルスクロールは縦横とも反転するので、既定は y。横だけ戻すなら n。
