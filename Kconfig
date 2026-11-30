@@ -46,3 +46,10 @@ config LALAPAD_OS_SCROLL_INVERT_HORIZONTAL
     help
       接続先が Windows のあいだ、横スクロール（REL_HWHEEL）の向きを反転する（REQ-210）。
       Mac のナチュラルスクロールは縦横とも反転するので、既定は y。横だけ戻すなら n。
+
+# Mac 接続時だけ移動量を掛け算・割り算する input processor（REQ-219）
+config LALAPAD_OS_MAC_SCALER
+    bool
+    default y
+    depends on DT_HAS_LALAPAD_INPUT_PROCESSOR_OS_MAC_SCALER_ENABLED
+    depends on ZMK_BEHAVIOR_OS_MORPH
