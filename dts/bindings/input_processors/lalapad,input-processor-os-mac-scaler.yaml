@@ -1,0 +1,22 @@
+# 接続先が Mac のときだけ移動量を掛け算・割り算する input processor（REQ-219）
+description: >
+  Scale relative events (value * param1 / param2) only while the selected endpoint
+  is treated as Mac by os-morph (BT profiles 1-3, or not connected). Windows
+  endpoints (USB, BT 4/5) are passed through unchanged. Remainders are kept per
+  listener and per code so slow movements are not lost. When skip-pinch is set,
+  REL_WHEEL events sent during a pinch (between INPUT_BTN_7 press and release)
+  are left unscaled.
+
+compatible: "lalapad,input-processor-os-mac-scaler"
+
+include: ip_two_param.yaml
+
+properties:
+  type:
+    type: int
+    required: true
+  codes:
+    type: array
+    required: true
+  skip-pinch:
+    type: boolean
